@@ -2,7 +2,7 @@
 	"info": {
 		"name": "Configuration API (v2)",
 		"description": {
-		    "content": "The Configuration API allows you to manage your balance platform where you can create account holders, balance accounts, cards, and business accounts.\n\n## Authentication\nEach request to the Configuration API must be signed with an API key. Generate an API key in your Customer Area if you have a [platform setup](https://docs.adyen.com/platforms/manage-access/api-credentials-web-service/#generate-api-key) or [marketplace setup](https://docs.adyen.com/marketplaces/manage-access/api-credentials-web-service/#generate-api-key).\n\n If you have an Adyen Issuing integration, [generate an API key](https://docs.adyen.com/issuing/manage-access/api-credentials-web-service/#generate-api-key) in your Balance Platform Customer Area.\n\nTo connect to the API, add an `X-API-Key` header with the API key as the value, for example:\n\n ```\ncurl\n-H \"Content-Type: application/json\" \\n-H \"X-API-Key: YOUR_API_KEY\" \\n...\n```\n\n## Versioning\nThe Configuration API supports [versioning](https://docs.adyen.com/development-resources/versioning) using a version suffix in the endpoint URL. This suffix has the following format: \"vXX\", where XX is the version number.\n\nFor example:\n```\nhttps://balanceplatform-api-test.adyen.com/bcl/v2/accountHolders\n```\n## Going live\nWhen going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/) if you have an Adyen for Platforms integration or [live Balance Platform Customer Area](https://balanceplatform-live.adyen.com/balanceplatform/) if you have an Adyen Issuing integration.You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/bcl/v2`.",
+		    "content": "The Configuration API allows you to manage your balance platform where you can create account holders, balance accounts, cards, and business accounts.\n\n## Authentication\nEach request to the Configuration API must be signed with an API key. Generate an API key in your [Customer Area](https://ca-test.adyen.com/ca/).\n\nTo connect to the API, add an `X-API-Key` header with the API key as the value, for example:\n\n ```\ncurl\n-H \"Content-Type: application/json\" \\n-H \"X-API-Key: YOUR_API_KEY\" \\n...\n```\n\n## Versioning\nThe Configuration API supports [versioning](https://docs.adyen.com/development-resources/versioning) using a version suffix in the endpoint URL. This suffix has the following format: \"vXX\", where XX is the version number.\n\nFor example:\n```\nhttps://balanceplatform-api-test.adyen.com/bcl/v2/accountHolders\n```\n## Going live\nWhen going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/). You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/bcl/v2`.",
 		    "type": "text/markdown"
 		},
 		"version": "2",
@@ -623,7 +623,7 @@
         {
         "key": "results",
         "value": "results_example",
-        "description": "Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error. - **skipped**: The payout was not triggered as expected.  Examples: `results=succeeded`, `results=failed,skipped`",
+        "description": "Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error.  Examples: `results=succeeded`, `results=succeeded,failed`",
         "disabled": true
         },
         {
@@ -652,7 +652,7 @@
                                         ],
                                         "_postman_previewlanguage": "json",
                                         "cookie": [],
-                                        "body" : "{\n  \"payoutScheduleExecutions\" : [ {\n    \"id\" : \"PS0000000000001\",\n    \"result\" : \"skipped\",\n    \"triggeredAt\" : \"2026-03-11T08:00:00Z\",\n    \"resultDetails\" : {\n      \"reasonCode\" : \"noBalanceToPayOut\",\n      \"reason\" : \"No balance to pay out\"\n    }\n  }, {\n    \"id\" : \"PS0000000000002\",\n    \"result\" : \"succeeded\",\n    \"triggeredAt\" : \"2026-03-12T08:00:00Z\",\n    \"resultDetails\" : {\n      \"transferId\" : \"A0A0A0A0A0A0A0A0\"\n    }\n  } ]\n}",
+                                        "body" : "{\n  \"payoutScheduleExecutions\" : [ {\n    \"id\" : \"PS0000000000001\",\n    \"result\" : \"failed\",\n    \"triggeredAt\" : \"2026-03-11T08:00:00Z\",\n    \"resultDetails\" : {\n      \"reasonCode\" : \"counterpartyAccountBlocked\",\n      \"reason\" : \"Counterparty account blocked\"\n    }\n  }, {\n    \"id\" : \"PS0000000000002\",\n    \"result\" : \"succeeded\",\n    \"triggeredAt\" : \"2026-03-12T08:00:00Z\",\n    \"resultDetails\" : {\n      \"transferId\" : \"A0A0A0A0A0A0A0A0\"\n    }\n  } ]\n}",
                                         "originalRequest": {
     "method": "GET",
     "header": [
@@ -700,7 +700,7 @@
         {
         "key": "results",
         "value": "results_example",
-        "description": "Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error. - **skipped**: The payout was not triggered as expected.  Examples: `results=succeeded`, `results=failed,skipped`",
+        "description": "Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error.  Examples: `results=succeeded`, `results=succeeded,failed`",
         "disabled": true
         },
         {
@@ -8714,7 +8714,7 @@
         {
         "key": "results",
         "value": "results_example",
-        "description": "Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.",
+        "description": "Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.",
         "disabled": true
         },
         {
@@ -8791,7 +8791,7 @@
         {
         "key": "results",
         "value": "results_example",
-        "description": "Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.",
+        "description": "Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.",
         "disabled": true
         },
         {

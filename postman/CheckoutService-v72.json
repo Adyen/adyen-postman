@@ -5721,7 +5721,7 @@
                         },
 	                        {
     "name": "/sessions/:sessionId",
-                "description": "Updates an existing payment session with the `sessionId` specified in the path.  You can update the session's `amount` and `payable` fields. The session can only be updated if it is not yet payable.",
+                "description": "Updates an existing payment session with the `sessionId` specified in the path.  You can update the following fields of the session:  * `amount` * `lineItems` * `splits` * `returnUrl` * `payable`  Fields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them.  The session can only be updated when you have set it to not payable.  After you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session.  The response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid.",
                  "item": [
                             {
                                 "name": "Update a payment session",
@@ -5743,7 +5743,7 @@
     ],
     "body": {
     "mode": "raw",
-    "raw": "{\n \"amount\": \"<string>\",\n \"payable\": \"<string>\",\n \"sessionData\": \"<string>\"\n}",
+    "raw": "{\n \"amount\": \"<string>\",\n \"lineItems\": \"<string>\",\n \"payable\": \"<string>\",\n \"returnUrl\": \"<string>\",\n \"sessionData\": \"<string>\",\n \"splits\": \"<string>\"\n}",
     "options": {
     "raw": {
     "language": "json"
@@ -5769,7 +5769,7 @@
     "query": [
     ]
     },
-    "description": "Updates an existing payment session with the `sessionId` specified in the path.  You can update the session's `amount` and `payable` fields. The session can only be updated if it is not yet payable."
+    "description": "Updates an existing payment session with the `sessionId` specified in the path.  You can update the following fields of the session:  * `amount` * `lineItems` * `splits` * `returnUrl` * `payable`  Fields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them.  The session can only be updated when you have set it to not payable.  After you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session.  The response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid."
 }
                                 ,"response": [
                                 ]

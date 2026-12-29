@@ -6255,8 +6255,8 @@
         },
         {
         "key": "goal",
-        "value": "",
-        "description": "One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: `unsdg_<number>`, for example, `&goal=unsdg_6&goal=unsdg_2`.",
+        "value": "goal_example",
+        "description": "One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: `unsdg_<number>`, for example, `?goal=unsdg_6,unsdg_2`.",
         "disabled": true
         }
     ]

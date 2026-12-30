@@ -6414,6 +6414,58 @@
                             ]
                         },
 	                        {
+    "name": "/balanceAccounts/:balanceAccountId/closeSalesDay",
+                "description": "Closes the current sales day for a balance account. Transactions captured after the close are included in the settlement batch of the next sales day.",
+                 "item": [
+                            {
+                                "name": "Close the current sales day for a balance account",
+                                "request": {
+    "method": "POST",
+    "header": [
+        {
+        "key": "Accept",
+        "value": "application/json",
+        "description": "",
+        "disabled": false
+        }
+    ],
+    "body": {
+    "mode": "raw",
+    "raw": "",
+    "options": {
+    "raw": {
+    "language": "json"
+    }
+    }
+    },
+    "url": {
+    "raw": "{{baseUrl}}/balanceAccounts/:balanceAccountId/closeSalesDay",
+    "host": [
+    "{{baseUrl}}"
+    ],
+    "path": [
+        "balanceAccounts",
+        ":balanceAccountId",
+        "closeSalesDay"
+    ],
+    "variable": [
+        {
+        "key": "balanceAccountId",
+        "value": "",
+        "description": "The unique identifier of the balance account."
+        }
+    ],
+    "query": [
+    ]
+    },
+    "description": "Closes the current sales day for a balance account. Transactions captured after the close are included in the settlement batch of the next sales day."
+}
+                                ,"response": [
+                                ]
+                            }
+                            ]
+                        },
+	                        {
     "name": "/balanceAccounts/:id",
                 "description": "Returns a balance account and its balances for the default currency and other currencies with a non-zero balance.",
                  "item": [
